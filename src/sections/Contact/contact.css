@@ -1,0 +1,9 @@
+.contact { padding-block: clamp(5rem, 11vw, 9rem); }
+.contact__inner { display: grid; justify-items: center; text-align: center; }
+.contact__inner .shead { margin-bottom: 2rem; }
+.contact__inner .shead__title, .contact__inner .shead__lead { margin-inline: auto; }
+.contact__social { gap: 1rem; }
+.contact__social .social__link { width: 56px; height: 56px; background: var(--surface); }
+.contact__social .social__link svg { width: 24px; height: 24px; }
+.contact__resume { margin-top: 1.6rem; }
+.contact__resume:empty { display: none; }

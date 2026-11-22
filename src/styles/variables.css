@@ -1,0 +1,50 @@
+/* Design tokens. Change colours/fonts here and the whole site follows. */
+:root {
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --header-h: 68px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-pill: 999px;
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+/* Light: morning mist over the Ghats */
+:root,
+:root[data-theme='light'] {
+  --bg: #f2f5ef;
+  --bg-deep: #e6ece3;
+  --surface: #ffffff;
+  --ink: #10211c;
+  --muted: #50625b;
+  --line: rgba(16, 33, 28, 0.13);
+  --primary: #14594a;
+  --primary-ink: #ffffff;
+  --accent: #eda43b;
+  --accent-soft: #fbe5bc;
+  --accent-text: #8a5200; /* darker amber for small text, passes contrast on light */
+  --contour: rgba(20, 89, 74, 0.16);
+  --shadow: 0 18px 40px -22px rgba(16, 33, 28, 0.35);
+  color-scheme: light;
+}
+
+/* Dark: night over a coffee estate */
+:root[data-theme='dark'] {
+  --bg: #0b1612;
+  --bg-deep: #101f1a;
+  --surface: #14251f;
+  --ink: #ecf2ed;
+  --muted: #9bb1a8;
+  --line: rgba(236, 242, 237, 0.14);
+  --primary: #5fc2a3;
+  --primary-ink: #08150f;
+  --accent: #f2b454;
+  --accent-soft: #3a2f16;
+  --accent-text: #f2b454;
+  --contour: rgba(95, 194, 163, 0.16);
+  --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}

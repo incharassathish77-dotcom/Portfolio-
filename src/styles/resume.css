@@ -1,0 +1,21 @@
+.resume-btn { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; transition: transform 0.25s var(--ease), background-color 0.25s, color 0.25s, border-color 0.25s; }
+
+/* Top bar: icon only on small screens, icon + text from tablet up */
+.resume-btn--nav {
+  height: 42px; padding: 0 0.8rem; border-radius: var(--radius-pill);
+  border: 1.5px solid var(--primary); color: var(--primary); font-size: 0.9rem;
+}
+.resume-btn--nav .resume-btn__text { display: none; }
+.resume-btn--nav:hover { background: var(--primary); color: var(--primary-ink); transform: translateY(-1px); }
+@media (min-width: 640px) {
+  .resume-btn--nav { padding: 0 1rem; }
+  .resume-btn--nav .resume-btn__text { display: inline; }
+}
+
+/* Contact: large button */
+.resume-btn--solid {
+  padding: 0.85rem 1.5rem; border-radius: var(--radius-pill);
+  background: var(--primary); color: var(--primary-ink); border: 1.5px solid var(--primary);
+  box-shadow: var(--shadow); font-size: 0.95rem;
+}
+.resume-btn--solid:hover { transform: translateY(-2px); }

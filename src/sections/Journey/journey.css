@@ -1,0 +1,133 @@
+.journey {
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+  background: var(--bg-deep);
+  border-top: 1px solid var(--line);
+}
+.journey__kicker { font-weight: 800; font-size: 0.9rem; color: var(--accent-text); margin-bottom: 0.8rem; }
+.journey__title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -0.01em; max-width: 20ch;
+}
+.journey__lead { margin-top: 1.1rem; max-width: 54ch; color: var(--muted); }
+
+/* ---------- Track ---------- */
+.journey__track-wrap { margin-top: clamp(2rem, 4vw, 3rem); margin-inline: calc(var(--gutter) * -1); }
+.journey__track {
+  position: relative;
+  display: flex; gap: 0;
+  overflow-x: auto; scrollbar-width: none;
+  padding: 0.5rem var(--gutter) 1rem;
+}
+.journey__track::-webkit-scrollbar { display: none; }
+
+.journey__rail {
+  position: absolute; left: var(--gutter); right: var(--gutter); top: calc(0.5rem + 13px);
+  height: 3px; border-radius: 3px; background: var(--line);
+  pointer-events: none;
+}
+.journey__rail--fill {
+  right: auto; background: var(--accent);
+  width: calc((100% - 2 * var(--gutter)) * var(--p));
+  transition: width 0.5s var(--ease);
+}
+/* On mobile the nodes are fixed-width, so the fill is measured against the node strip */
+@media (max-width: 959px) {
+  .journey__rail { right: auto; width: calc(var(--n, 7) * 6.5rem - 6.5rem); left: calc(var(--gutter) + 3.25rem); }
+  .journey__rail--fill { width: calc((7 * 6.5rem - 6.5rem) * var(--p)); }
+}
+
+.jnode {
+  position: relative; flex: 0 0 6.5rem;
+  display: grid; justify-items: center; gap: 0.25rem;
+  padding: 0; background: none; border: 0; text-align: center;
+}
+@media (min-width: 960px) { .jnode { flex: 1 1 0; } }
+
+.jnode__dot {
+  position: relative; z-index: 1;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--bg-deep); border: 3px solid var(--line);
+  transition: background-color 0.3s, border-color 0.3s, transform 0.35s var(--ease), box-shadow 0.3s;
+}
+.jnode.is-done .jnode__dot { background: var(--accent); border-color: var(--accent); }
+.jnode.is-active .jnode__dot {
+  background: var(--primary); border-color: var(--accent); transform: scale(1.25);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.jnode:hover .jnode__dot { border-color: var(--accent); }
+.jnode__period { margin-top: 0.5rem; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.jnode__label { font-family: var(--font-display); font-size: 1.02rem; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+.jnode.is-active .jnode__label, .jnode:hover .jnode__label { color: var(--ink); }
+.jnode.is-active .jnode__label { font-weight: 700; }
+
+/* ---------- Panel ---------- */
+.jpanel {
+  margin-top: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.jpanel__body { display: grid; grid-template-columns: 1fr; animation: jpanel-in 0.5s var(--ease); }
+.jpanel__media { position: relative; min-height: 220px; background: var(--accent-soft); }
+.jpanel__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.jpanel__art { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; }
+.jpanel__stage {
+  position: absolute; left: 1rem; bottom: 1rem;
+  padding: 0.35rem 0.85rem; border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--ink);
+  font-size: 0.8rem; font-weight: 700; box-shadow: var(--shadow);
+}
+
+.jpanel__text { padding: clamp(1.4rem, 3.4vw, 2.6rem); display: grid; gap: 0.8rem; align-content: center; }
+.jpanel__place { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
+.jpanel__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.15; }
+.jpanel__story { color: var(--muted); max-width: 58ch; font-size: clamp(0.98rem, 1.2vw, 1.06rem); }
+.jpanel__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.jpanel__tags li {
+  padding: 0.4rem 0.9rem; border-radius: var(--radius-pill);
+  background: var(--bg-deep); border: 1px solid var(--line);
+  font-size: 0.84rem; font-weight: 600;
+}
+
+.jpanel__nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.9rem clamp(1.2rem, 3vw, 1.6rem);
+  border-top: 1px solid var(--line);
+}
+.jpanel__count { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+.jbtn {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--line); background: transparent;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.jbtn:not(:disabled):hover { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.jbtn--next:not(:disabled) { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.jbtn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+@media (min-width: 960px) {
+  .jpanel__body { grid-template-columns: 0.9fr 1.1fr; min-height: 380px; }
+  .jpanel__media { min-height: 100%; }
+}
+
+/* ---------- Illustration colours ---------- */
+.jart { width: min(100%, 320px); height: auto; }
+.jart__card { fill: var(--surface); stroke: var(--primary); stroke-width: 2.5; }
+.jart__card--front { fill: var(--primary); stroke: none; }
+.jart__bar { fill: var(--primary); }
+.jart__dot { fill: var(--accent); }
+.jart__stroke { fill: none; stroke: var(--primary); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.jart__stroke--thin { stroke-width: 4; }
+.jart__card--front + .jart__stroke--thin { stroke: var(--accent); }
+.jart__accent { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; }
+.jart__accent-fill { fill: var(--accent); }
+.jart__soft { fill: var(--line); }
+.jart__line { stroke: var(--primary); stroke-width: 2.5; opacity: 0.5; }
+.jart__node { fill: var(--surface); stroke: var(--primary); stroke-width: 3; }
+.jart__node-main { fill: var(--accent); stroke: var(--primary); stroke-width: 3; }
+.jart__leaf { fill: var(--primary); }
+.jart__leaf--accent { fill: var(--accent); }
+.jart__sun { fill: var(--accent); opacity: 0.85; }
+
+@keyframes jpanel-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

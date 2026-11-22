@@ -1,0 +1,30 @@
+.skills__grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.skillbox {
+  display: grid; gap: 1.1rem; align-content: start;
+  padding: clamp(1.2rem, 2.5vw, 1.8rem);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
+}
+.skillbox__head { display: flex; align-items: center; gap: 0.9rem; }
+.skillbox__icon {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 14px; background: var(--primary); color: var(--accent);
+}
+.skillbox__title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+.skillbox__note { font-size: 0.85rem; color: var(--muted); }
+.skillbox__items { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skillchip {
+  padding: 0.5rem 1rem; border-radius: var(--radius-pill);
+  background: var(--bg-deep); border: 1px solid var(--line);
+  font-weight: 600; font-size: 0.92rem;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.3s var(--ease);
+}
+.skillchip:hover { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); transform: translateY(-2px); }
+.skillchip.is-primary { background: var(--accent); border-color: var(--accent); color: #10211c; font-weight: 800; }
+
+@media (min-width: 720px) {
+  .skills__grid { grid-template-columns: repeat(6, 1fr); }
+  .skillbox--wide { grid-column: span 3; }
+  .skillbox--third { grid-column: span 3; }
+  .skillbox--full { grid-column: 1 / -1; }
+}
+@media (min-width: 1040px) { .skillbox--third { grid-column: span 2; } }
