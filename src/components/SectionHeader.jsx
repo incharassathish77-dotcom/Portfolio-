@@ -4,7 +4,7 @@ import '../styles/section.css'
 export default function SectionHeader({ id, kicker, title, lead }) {
   return (
     <header className="shead">
-      <p className="shead__kicker">{kicker}</p>
+      {kicker && <p className="shead__kicker">{kicker}</p>}
       <h2 id={id} className="shead__title">{title}</h2>
       {lead && <p className="shead__lead">{lead}</p>}
     </header>

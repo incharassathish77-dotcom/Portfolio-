@@ -25,6 +25,36 @@ export const projects = [
     comingSoon: true,
   },
   {
+    id: 'resqflow',
+    name: 'RESQFLOW',
+    tagline: 'A Bengaluru-focused emergency response prototype that organises reports and resources.',
+    description: [
+      'A Bengaluru-focused disaster intelligence and coordinated emergency response prototype.',
+      'RESQFLOW brings public emergency reports, NGO relief inventory, rescue-team operations and administrative incident prioritization into one React application.',
+      'It demonstrates how field reports and available resources can be organized into a reviewable response workflow.',
+    ],
+    techGroups: [
+      { title: 'Framework and build', items: [{ name: 'React 18' }, { name: 'JavaScript / JSX' }, { name: 'Vite 6' }] },
+      { title: 'UI', items: [{ name: 'Tailwind CSS 3' }, { name: 'Lucide React Icons' }] },
+    ],
+    status: 'Hackathon prototype',
+    github: 'https://github.com/kdivyagovind-spec/Sarvam-RESQFLOW',
+    live: 'https://sarvam-resqflow.vercel.app/',
+  },
+  {
+    id: 'gosetu',
+    name: 'GOSETU',
+    tagline: 'A livestock field operations and veterinary care coordination platform.',
+    description: [
+      'GOSETU is an integrated livestock field operations and veterinary care coordination platform connecting farmers, field officers, veterinarians and organizations.',
+      'It supports centralized animal records, field visit management, veterinary assistance, case tracking and follow-up coordination.',
+    ],
+    techGroups: [], // not supplied yet, so the Technologies section is not shown
+    github: 'https://github.com/incharassathish77-dotcom/GOSETU',
+    live: null,
+    comingSoon: true,
+  },
+  {
     id: 'skilltree',
     name: 'AI-Powered Skill Tree Simulator',
     tagline: 'A gamified learning platform with RPG skill trees and a personal AI mentor.',
@@ -102,35 +132,5 @@ export const projects = [
     github: 'https://github.com/incharassathish77-dotcom/acp_mini_proj',
     live: null,
     comingSoon: false, // no live demo for this project
-  },
-  {
-    id: 'resqflow',
-    name: 'RESQFLOW',
-    tagline: 'A Bengaluru-focused emergency response prototype that organises reports and resources.',
-    description: [
-      'A Bengaluru-focused disaster intelligence and coordinated emergency response prototype.',
-      'RESQFLOW brings public emergency reports, NGO relief inventory, rescue-team operations and administrative incident prioritization into one React application.',
-      'It demonstrates how field reports and available resources can be organized into a reviewable response workflow.',
-    ],
-    techGroups: [
-      { title: 'Framework and build', items: [{ name: 'React 18' }, { name: 'JavaScript / JSX' }, { name: 'Vite 6' }] },
-      { title: 'UI', items: [{ name: 'Tailwind CSS 3' }, { name: 'Lucide React Icons' }] },
-    ],
-    status: 'Hackathon prototype',
-    github: 'https://github.com/kdivyagovind-spec/Sarvam-RESQFLOW',
-    live: 'https://sarvam-resqflow.vercel.app/',
-  },
-  {
-    id: 'gosetu',
-    name: 'GOSETU',
-    tagline: 'A livestock field operations and veterinary care coordination platform.',
-    description: [
-      'GOSETU is an integrated livestock field operations and veterinary care coordination platform connecting farmers, field officers, veterinarians and organizations.',
-      'It supports centralized animal records, field visit management, veterinary assistance, case tracking and follow-up coordination.',
-    ],
-    techGroups: [], // not supplied yet, so the Technologies section is not shown
-    github: 'https://github.com/incharassathish77-dotcom/GOSETU',
-    live: null,
-    comingSoon: true,
   },
 ]

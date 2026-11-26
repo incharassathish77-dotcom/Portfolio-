@@ -48,8 +48,7 @@ export default function Certifications() {
   return (
     <section id="certifications" className="section section--deep certs" aria-labelledby="certs-title">
       <div className="container">
-        <SectionHeader id="certs-title" kicker="Certifications" title="Courses and programmes completed"
-          lead="Related certificates are grouped together. Open a group to flip through every certificate in it." />
+        <SectionHeader id="certs-title" kicker="Certifications" title="Courses and programmes completed" />
 
         <ul className="cgroups">
           {certGroups.map((g, gi) => (

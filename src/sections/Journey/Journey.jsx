@@ -40,9 +40,6 @@ export default function Journey() {
         <header className="journey__head">
           <p className="journey__kicker">My journey</p>
           <h2 id="journey-title" className="journey__title">From school notebooks to building with AI</h2>
-          <p className="journey__lead">
-            Seven steps, from a high school in Chikkamagaluru to engineering in Bengaluru. Tap a step to read that chapter.
-          </p>
         </header>
 
         <div className="journey__track-wrap">
@@ -75,17 +72,23 @@ export default function Journey() {
 
         <div id="journey-panel" role="tabpanel" aria-labelledby={`jtab-${m.id}`} className="jpanel">
           <div key={m.id} className="jpanel__body">
-            <div className="jpanel__media">
-              {m.image ? (
-                <img src={m.image} alt={m.place} className="jpanel__img" />
+            <div className={`jpanel__media ${m.boxes ? 'jpanel__media--boxes' : ''}`}>
+              {m.boxes ? (
+                <dl className="jboxes">
+                  <div className="jbox"><dt>Stage</dt><dd>{m.stage}</dd></div>
+                  <div className="jbox"><dt>Period</dt><dd>{m.period}</dd></div>
+                  <div className="jbox jbox--wide"><dt>Institution</dt><dd>{m.place}</dd></div>
+                </dl>
               ) : (
-                <div className="jpanel__art"><JourneyArt name={m.art} /></div>
+                <>
+                  <div className="jpanel__art"><JourneyArt name={m.art} /></div>
+                  <span className="jpanel__stage">{m.stage}</span>
+                </>
               )}
-              <span className="jpanel__stage">{m.stage}</span>
             </div>
 
             <div className="jpanel__text">
-              <p className="jpanel__place">{m.place}</p>
+              {!m.boxes && <p className="jpanel__place">{m.place}</p>}
               <h3 className="jpanel__title">{m.title}</h3>
               <p className="jpanel__story">{m.story}</p>
               <ul className="jpanel__tags" aria-label="Highlights">

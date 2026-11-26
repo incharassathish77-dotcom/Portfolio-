@@ -5,7 +5,7 @@ export const profile = {
   name: 'INCHARA S S',
   nameLines: ['INCHARA', 'S S'],
   initials: 'IS',
-  subtitle: ['AIML Engineering Student', 'Aspiring Software Developer'],
+  subtitle: 'AIML Engineering Student',
   location: 'Chikkamagaluru, Karnataka',
   status: 'Open to Collaborations & Internship Opportunities',
 }

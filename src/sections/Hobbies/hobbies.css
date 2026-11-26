@@ -21,3 +21,19 @@
   .hobby:nth-child(odd) { min-height: 300px; }
   .hobby:last-child { grid-column: auto; width: auto; }
 }
+
+/* Compact layout: less padding, smaller cards */
+.hobbies.section { padding-block: clamp(2.5rem, 6vw, 4rem); }
+.hobbies .shead { margin-bottom: 1.4rem; }
+.hobbies .shead__lead { margin-top: 0.6rem; }
+.hobbies__row { gap: 0.7rem; }
+.hobby { min-height: 130px; padding: 0.9rem 0.7rem; gap: 0.55rem; }
+.hobby:nth-child(even) { margin-top: 0.7rem; }
+.hobby__icon { width: 44px; height: 44px; }
+.hobby__icon svg { width: 22px; height: 22px; }
+.hobby__title { font-size: 0.95rem; }
+@media (min-width: 800px) {
+  .hobby { min-height: 150px; }
+  .hobby:nth-child(odd) { min-height: 170px; }
+  .hobby:nth-child(even) { margin-top: 0; }
+}

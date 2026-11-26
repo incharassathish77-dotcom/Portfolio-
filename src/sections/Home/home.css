@@ -23,20 +23,14 @@
   display: grid; gap: 0.02em;
 }
 .home__name-line { display: block; white-space: nowrap; }
-.home__name-line--2 {
-  font-weight: 300; font-style: italic; letter-spacing: 0.05em; line-height: 0.8;
-  color: transparent; -webkit-text-stroke: 1.6px var(--primary); padding-left: 0.04em;
-}
 .home__letter { display: inline-block; opacity: 0; transform: translateY(0.45em) rotate(4deg); animation: letter-in 0.9s var(--ease) var(--d) forwards; }
 
 .home__role {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem;
   font-weight: 800; font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--primary);
 }
-.home__role-sep { color: var(--accent); font-weight: 400; }
 
-/* Availability tag and quote sit quietly below the main introduction */
-.home__foot { display: grid; gap: 1rem; margin-top: clamp(0.6rem, 2.6vh, 1.6rem); width: min(100%, 34rem); }
+/* Availability tag sits above the name */
 .home__status {
   display: inline-flex; align-items: center; gap: 0.6rem; justify-self: start;
   padding: 0.45rem 1rem 0.45rem 0.8rem; border-radius: var(--radius-pill);
@@ -45,16 +39,12 @@
 }
 .home__pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #2fb67c; flex: none; }
 .home__pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: pulse 2s ease-out infinite; }
-.home__quote {
-  margin: 0;
-  font-family: var(--font-display); font-style: italic; font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.4; color: var(--muted);
-}
 
 /* One gentle entrance after the name */
-.home__role, .home__social, .home__foot { opacity: 0; animation: settle 0.8s var(--ease) forwards; }
+.home__status, .home__role, .home__social { opacity: 0; animation: settle 0.8s var(--ease) forwards; }
+.home__status { animation-delay: 0.05s; }
 .home__role { animation-delay: 0.85s; }
 .home__social { animation-delay: 0.95s; }
-.home__foot { animation-delay: 1.05s; }
 .home__visual { animation: settle 1s var(--ease) 0.25s both; }
 
 @media (min-width: 920px) {
@@ -66,9 +56,6 @@
   .home__copy { justify-items: center; text-align: center; }
   .home__name { justify-items: center; font-size: clamp(3.2rem, 17vw, 6rem); }
   .home__role { justify-content: center; }
-  .home__role-sep { display: none; }
-  .home__role { flex-direction: column; gap: 0.15rem; }
-  .home__foot { justify-items: center; }
 }
 
 @keyframes letter-in { to { opacity: 1; transform: none; } }

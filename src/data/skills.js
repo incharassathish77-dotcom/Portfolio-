@@ -1,15 +1,13 @@
-// No percentages on purpose. Grouped as in the worksheet.
+// Nine skill cards (3 x 3). All items come from the existing skills list and the project tech stacks.
+// No percentages, and no language is singled out: all five languages carry equal weight.
 export const skillGroups = [
-  { id: 'languages', icon: 'code', title: 'Programming languages', note: 'Java is my primary language', size: 'wide',
-    items: [{ name: 'Java', primary: true }, { name: 'Python' }, { name: 'C' }, { name: 'C++' }, { name: 'SQL' }] },
-  { id: 'web', icon: 'globe', title: 'Web development', size: 'wide',
-    items: [{ name: 'HTML5' }, { name: 'CSS3' }, { name: 'JavaScript' }, { name: 'React' }, { name: 'Responsive web design' }] },
-  { id: 'core', icon: 'layers', title: 'Core computer science', size: 'third',
-    items: [{ name: 'Object-Oriented Programming' }, { name: 'Data Structures and Algorithms' }, { name: 'Problem-solving' }] },
-  { id: 'ai', icon: 'spark', title: 'AI and technologies', size: 'third',
-    items: [{ name: 'AI fundamentals' }, { name: 'Machine learning (learning)' }, { name: 'Agentic AI concepts' }, { name: 'APIs' }] },
-  { id: 'db', icon: 'db', title: 'Databases', size: 'third',
-    items: [{ name: 'MySQL' }, { name: 'SQLite' }, { name: 'Supabase' }, { name: 'DBMS' }, { name: 'SQL queries' }] },
-  { id: 'tools', icon: 'wrench', title: 'Developer tools', size: 'full',
-    items: [{ name: 'Git' }, { name: 'GitHub' }, { name: 'Git Bash' }, { name: 'VS Code' }, { name: 'Figma' }, { name: 'Google AI Studio' }, { name: 'Vercel' }] },
+  { id: 'languages', icon: 'code', title: 'Programming languages', items: ['Python', 'C', 'Java', 'C++', 'SQL'] },
+  { id: 'web', icon: 'globe', title: 'Web development', items: ['HTML5', 'CSS3', 'JavaScript', 'Responsive web design'] },
+  { id: 'frameworks', icon: 'layers', title: 'Frameworks and libraries', items: ['React', 'Vite', 'React Router', 'Tailwind CSS', 'Chart.js'] },
+  { id: 'databases', icon: 'db', title: 'Databases and backend', items: ['MySQL', 'SQLite', 'PostgreSQL', 'Supabase'] },
+  { id: 'core', icon: 'chip', title: 'Core computer science', items: ['Object-Oriented Programming', 'DBMS', 'SQL queries'] },
+  { id: 'problem', icon: 'nodes', title: 'Problem solving', items: ['Data Structures and Algorithms', 'Problem-solving', 'LeetCode practice'] },
+  { id: 'ai', icon: 'spark', title: 'AI and technologies', items: ['AI fundamentals', 'Machine learning (learning)', 'Agentic AI concepts', 'APIs'] },
+  { id: 'vcs', icon: 'cloud', title: 'Version control and deployment', items: ['Git', 'GitHub', 'Git Bash', 'Vercel'] },
+  { id: 'tools', icon: 'wrench', title: 'Development tools', items: ['VS Code', 'Figma', 'Google AI Studio'] },
 ]

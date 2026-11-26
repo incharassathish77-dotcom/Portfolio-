@@ -32,7 +32,7 @@ export const education = [
     name: 'REVA University',
     place: 'Bengaluru',
     level: 'B.Tech CSE (AI & ML)',
-    facts: ['2nd year, 3rd semester', 'CGPA: 9.71', 'Specialisation: AI and Machine Learning', 'Java as my primary language'],
+    facts: ['2nd year, 3rd semester', 'CGPA: 9.71', 'Specialisation: AI and Machine Learning'],
     image: revaImg,
   },
 ]

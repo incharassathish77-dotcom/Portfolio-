@@ -1,48 +1,19 @@
-// About Me content. Source: "About Me" and "Personal Touch" parts of the worksheet.
+// About Me: one paragraph plus compact strength tags. Only facts already on the portfolio.
 
 export const aboutIntro = {
   title: 'Curious by nature, learning beyond the classroom',
-  lead:
-    "I'm Inchara, an AIML engineering student who loves exploring new things and challenging myself. I believe every small step of learning brings me closer to my dreams.",
 }
 
-// Interactive answers: one button per question, one answer shown at a time.
-export const aboutAnswers = [
-  {
-    id: 'different',
-    question: 'What makes me different?',
-    answer:
-      "I believe in learning beyond the classroom. I'm curious by nature, enjoy experimenting with ideas, and don't hesitate to learn from my mistakes. I focus on improving myself rather than comparing my journey with others.",
-  },
-  {
-    id: 'motivation',
-    question: 'What keeps me learning technology?',
-    answer:
-      "The thought that something I create today could make someone's life easier tomorrow. I love how technology turns imagination into reality, and I want to be someone who creates those possibilities.",
-  },
-  {
-    id: 'philosophy',
-    question: 'How do I grow?',
-    answer:
-      'I believe in growing at my own pace, staying curious, learning from mistakes, and never limiting myself to what I already know. Every experience is an opportunity to become a better version of myself.',
-  },
-  {
-    id: 'interests',
-    question: 'What am I exploring right now?',
-    answer:
-      'Java is my primary language, and I am learning C and Python while practising Data Structures and Algorithms on LeetCode. I enjoy problem-solving and exploring how technology and AI can be used meaningfully, including in agriculture.',
-  },
-]
+export const aboutParagraph =
+  "I am Inchara, a curious builder who enjoys turning ideas into working software. My interests span web development and AI, and I learn best by experimenting with real projects, from React and Supabase applications to a graphics editor written in C. I approach problems analytically, break them into logical steps, and keep my reasoning sharp by practising Data Structures and Algorithms on LeetCode. I treat every mistake as feedback, adapt quickly to new tools and languages, and value clear communication and teamwork, which I have put into practice by leading and coordinating in hackathon teams. I am aiming for roles as a Software Engineer, Full Stack Developer or AI/ML Engineer, and I am excited about using technology for real problems, including in farming."
 
-export const aboutFacts = [
-  { label: 'Studying', value: 'B.Tech CSE (AI & ML), REVA University' },
-  { label: 'Year', value: '2nd year, 3rd semester' },
-  { label: 'Based in', value: 'Chikkamagaluru, Karnataka' },
-  { label: 'Languages', value: 'English, Kannada' },
-  { label: 'Primary language', value: 'Java' },
+export const strengthTags = [
+  'Curious learner',
+  'Analytical thinking',
+  'Logical problem-solving',
+  'Team collaboration',
+  'Clear communication',
+  'Adaptability',
+  'Creative thinking',
+  'Leadership',
 ]
-
-export const aboutQuote = {
-  text: 'Learn, experiment, fail, improve, repeat.',
-  note: 'My motto. My biggest inspiration: myself.',
-}

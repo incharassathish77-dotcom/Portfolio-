@@ -1,12 +1,22 @@
-import { sections, topBarLinks } from '../data/sections'
+import { topBarLinks } from '../data/sections'
 import ThemeToggle from './ThemeToggle'
 import ResumeButton from './ResumeButton'
-import { MenuIcon } from './Icons'
+import Logo from './Logo'
+import { useEffect, useRef } from 'react'
 import scrollToSection from './scrollTo'
 import '../styles/navbar.css'
 
-export default function Navbar({ active, scrolled, progress, theme, onToggleTheme, onOpenMenu, hidden }) {
-  const links = topBarLinks.map((id) => sections.find((s) => s.id === id))
+export default function Navbar({ active, scrolled, progress, theme, onToggleTheme, hidden }) {
+  const links = topBarLinks
+  const linksRef = useRef(null)
+
+  // On small screens the links scroll sideways: keep the active one in view (sideways only, never the page).
+  useEffect(() => {
+    const row = linksRef.current
+    const el = row?.querySelector('.navbar__link.is-active')
+    if (!row || !el || row.scrollWidth <= row.clientWidth) return
+    row.scrollTo({ left: el.offsetLeft - row.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' })
+  }, [active])
 
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${hidden ? 'navbar--hidden' : ''}`} inert={hidden}>
@@ -17,11 +27,11 @@ export default function Navbar({ active, scrolled, progress, theme, onToggleThem
           onClick={(e) => { e.preventDefault(); scrollToSection('home') }}
           aria-label="Inchara S S, back to top"
         >
-          <span className="navbar__logo">IS</span>
+          <Logo className="navbar__logo" />
           <span className="navbar__brand-text">Portfolio</span>
         </a>
 
-        <nav className="navbar__links" aria-label="Primary">
+        <nav className="navbar__links" aria-label="Primary" ref={linksRef}>
           {links.map((s) => (
             <a
               key={s.id}
@@ -38,10 +48,6 @@ export default function Navbar({ active, scrolled, progress, theme, onToggleThem
         <div className="navbar__actions">
           <ResumeButton variant="nav" />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-          <button type="button" className="navbar__menu-btn" onClick={onOpenMenu} aria-haspopup="dialog">
-            <MenuIcon />
-            <span>Menu</span>
-          </button>
         </div>
       </div>
       <div className="navbar__progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />

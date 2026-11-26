@@ -1,9 +1,7 @@
-import schoolImg from '../assets/images/journey/school.jpg'
-import pucImg from '../assets/images/journey/puc.jpg'
-import revaImg from '../assets/images/journey/reva.jpg'
 
 // My Journey milestones, in order. Source: worksheet + certificates.
-// `image` shows a photo; `art` picks an illustration (see sections/Journey/JourneyArt.jsx).
+// `boxes: true` shows stage / period / institution in small information boxes (no photographs).
+// `art` picks an illustration (see sections/Journey/JourneyArt.jsx).
 export const milestones = [
   {
     id: 'school',
@@ -15,7 +13,7 @@ export const milestones = [
     story:
       'Class 10 was about building strong basics. Mathematics was my favourite subject, and throwball was my activity outside the classroom. I finished with 94.4%.',
     highlights: ['94.4% in Class 10', 'Favourite subject: Mathematics', 'Throwball'],
-    image: schoolImg,
+    boxes: true,
   },
   {
     id: 'puc',
@@ -27,7 +25,7 @@ export const milestones = [
     story:
       'I studied Physics, Chemistry, Mathematics and Computer Science (PCMC). Mathematics and Computer Science with C++ were my favourites. I completed 2nd PUC with 94.5%.',
     highlights: ['PCMC stream', '94.5% in 2nd PUC', 'Computer Science with C++'],
-    image: pucImg,
+    boxes: true,
   },
   {
     id: 'programming',
@@ -50,8 +48,8 @@ export const milestones = [
     place: 'REVA University, Bengaluru',
     story:
       'In 2025 I joined B.Tech Computer Science and Engineering with a specialisation in Artificial Intelligence and Machine Learning. I am now in my second year, third semester.',
-    highlights: ['B.Tech CSE (AI & ML)', '2nd year', 'Java as my primary language'],
-    image: revaImg,
+    highlights: ['B.Tech CSE (AI & ML)', '2nd year'],
+    boxes: true,
   },
   {
     id: 'exploring',

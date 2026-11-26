@@ -63,8 +63,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section projects" aria-labelledby="projects-title">
       <div className="container">
-        <SectionHeader id="projects-title" kicker="Projects" title="Things I am building"
-          lead="Seven projects, from web apps to a graphics editor in C. Select a project to see its full details." />
+        <SectionHeader id="projects-title" kicker="Projects" title="Things I am building" />
 
         <div className="projects__grid">
           {projects.map((p, i) => (

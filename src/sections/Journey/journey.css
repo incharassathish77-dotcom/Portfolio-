@@ -111,6 +111,14 @@
   .jpanel__media { min-height: 100%; }
 }
 
+/* ---------- Information boxes (replace the old photographs) ---------- */
+.jpanel__media--boxes { display: grid; align-content: center; padding: clamp(1.2rem, 3vw, 2rem); min-height: 0; }
+.jboxes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin: 0; }
+.jbox { display: grid; gap: 0.25rem; align-content: start; padding: 0.9rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.jbox--wide { grid-column: 1 / -1; }
+.jbox dt { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.jbox dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+
 /* ---------- Illustration colours ---------- */
 .jart { width: min(100%, 320px); height: auto; }
 .jart__card { fill: var(--surface); stroke: var(--primary); stroke-width: 2.5; }

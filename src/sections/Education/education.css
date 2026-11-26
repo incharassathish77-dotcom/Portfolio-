@@ -29,10 +29,9 @@
 .edu__facts li { position: relative; padding-left: 1.1rem; font-size: 0.95rem; }
 .edu__facts li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-/* Desktop: the cards climb to the right, one step per stage */
+/* Three identical cards: equal width AND equal height, same spacing, one aligned row */
+.edu__path { grid-auto-rows: 1fr; }
+.edu { grid-template-rows: auto 1fr; }
 @media (min-width: 960px) {
-  .edu__path { grid-template-columns: repeat(3, 1fr); align-items: end; gap: 1.6rem; }
-  .edu--1 { padding-top: 6rem; }
-  .edu--2 { padding-top: 3rem; }
-  .edu--3 { padding-top: 0; }
+  .edu__path { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 1.6rem; }
 }
